@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sede Doña Nidia · Realidad Aumentada</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>
+:root{--fg:#15202b;--ac:#1a73e8;--card:rgba(255,255,255,.85)}
+@media (prefers-color-scheme:dark){:root{--fg:#eef3f8;--card:rgba(24,30,38,.85)}}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;color:var(--fg);font-family:system-ui,sans-serif;background:linear-gradient(#9cc7ee 0%,#d6e8f5 55%,#e9eee2 100%)}
+@media (prefers-color-scheme:dark){body{background:linear-gradient(#1b2a3d 0%,#33475d 60%,#2b3328 100%)}}
+header{padding:calc(12px + env(safe-area-inset-top,0px)) 16px 6px}
+h1{margin:0;font-size:1.45rem}
+.sw{margin-top:8px;display:inline-flex;border:1px solid #6668;border-radius:999px;overflow:hidden;background:var(--card)}
+.sw button{border:0;padding:8px 15px;background:transparent;color:var(--fg);font-size:.9rem;cursor:pointer}
+.sw button.on{background:var(--ac);color:#fff}
+.wrap{position:relative;flex:1;min-height:0}
+model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;background:transparent}
+#ar{position:absolute;right:16px;bottom:16px;background:var(--ac);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-size:1rem;box-shadow:0 2px 10px #0005}
+#bar{position:absolute;left:0;right:0;top:0;height:4px;background:var(--ac);transform-origin:left;transform:scaleX(0);transition:opacity .4s}
+p{margin:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));font-size:.85rem;background:var(--card)}
+</style></head><body>
+<header><h1>Sede Doña Nidia</h1>
+<div class="sw"><button id="t1" class="on">Con entorno</button><button id="t2">Solo estructura</button></div></header>
+<div class="wrap">
+<model-viewer id="mv" src="modelo.glb" alt="Maqueta 3D de la sede Doña Nidia, I.E. Rafael Uribe Uribe"
+  camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="12deg"
+  camera-orbit="35deg 62deg auto" field-of-view="28deg" min-field-of-view="10deg"
+  shadow-intensity="1.3" shadow-softness="0.9" exposure="1.05" tone-mapping="neutral" environment-image="neutral"
+  ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor">
+  <button slot="ar-button" id="ar">Ver en tu espacio (AR)</button>
+  <div id="bar" slot="progress-bar"></div>
+</model-viewer></div>
+<p>Maqueta a escala 1:400. Gira con un dedo y acerca con dos. Pulsa el botón azul, apunta al piso o a una mesa y pellizca para cambiar el tamaño.</p>
+<script>
+const mv=document.getElementById('mv'),t1=document.getElementById('t1'),t2=document.getElementById('t2'),bar=document.getElementById('bar');
+function set(src,a,b){mv.src=src;a.classList.add('on');b.classList.remove('on');}
+t1.onclick=()=>set('modelo.glb',t1,t2);
+t2.onclick=()=>set('estructura.glb',t2,t1);
+mv.addEventListener('progress',e=>{bar.style.transform='scaleX('+e.detail.totalProgress+')';bar.style.opacity=e.detail.totalProgress>=1?0:1;});
+</script></body></html>
